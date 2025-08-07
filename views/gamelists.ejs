@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= productId %> Game</title>
+    <style>
+        .block-1{
+            max-width: 150px;
+            padding: 10px;
+            margin: 10px;
+            float: left;
+            border:solid 1px #ccc;
+            border-radius: 5px;
+        }
+        p {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+    </style>
+</head>
+<body>
+    <h3><%= productId %> Game</h3>
+    <h3>UserGame : <%= username %></h3>
+    <h3>Your Balance Credit : <%= credit %> Credit. 
+    </h3>
+    <% for(var i=0; i < datas.games.length; i++) { %>
+    <div class="block-1">
+        <a href="javascript:;" onclick="gotoGame('<%= datas.games[i].code %>')">
+            <img style="max-width: 100%;" src="<%= datas.games[i].img %>" alt="">
+        </a>
+        <p><%= datas.games[i].name %></p>
+    </div>
+    <% } %>
+
+        <form action="https://apisuper.bigwin.one/logingame" method="post" id="gogame" target="_blank">
+            <input type="hidden" id="username" name="username" value="<%= username %>">
+            <input type="hidden" id="clientKey" name="clientKey" value="<%= clientKey %>">
+            <input type="hidden" id="productId" name="productId" value="<%= productId %>">
+            <input type="hidden" id="gameCode" name="gameCode" value="">
+            <input type="submit" value="submit" style="display: none;">
+        </form>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" integrity="sha512-894YE6QWD5I59HgZOGReFYm4dnWc1Qt5NtvYSaNcOP+u1T9qYdvdihz0PPSiiqn/+/3e7Jo4EaG7TubfWGUrMQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        <script>
+            function gotoGame(gamecode)
+            {
+                $('#gameCode').val(gamecode);
+                $("#gogame").submit(); 
+            }
+        </script>
+</body>
+</html>

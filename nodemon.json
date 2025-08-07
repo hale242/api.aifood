@@ -1,0 +1,5 @@
+{
+  "watch": ["controllers", "routes", "models", "middleware"],
+  "ignore": ["uploads"],
+  "ext": "js,json"
+}

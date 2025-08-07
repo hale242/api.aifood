@@ -1,0 +1,36 @@
+const jwt = require("jsonwebtoken");
+const config = require("../config/auth.config.js");
+
+verifyToken = (req, res, next) => {
+  let token = req.headers["x-access-token"];
+
+  if (!token) {
+    return res.status(403).send({
+      message: "No token provided!",
+    });
+  }
+
+  jwt.verify(token, config.secret, (err, decoded) => {
+    if (err) {
+      return res.status(429).send({
+        message: "Unauthorized!",
+      });
+    }
+    req.memberId = decoded.memberid;
+    req.memberUsername = decoded.memberusername;
+    next();
+  });
+};
+
+isAdmin = (req, res, next) => {
+  //User.findByPk(req.userId).then((user) => {
+  next();
+  return;
+  // });
+};
+
+const authJwt = {
+  verifyToken: verifyToken,
+  isAdmin: isAdmin,
+};
+module.exports = authJwt;
